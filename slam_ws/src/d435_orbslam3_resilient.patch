@@ -1,0 +1,410 @@
+--- src/d435_orbslam3.cpp
++++ src/d435_orbslam3.cpp
+@@ -295,6 +295,7 @@
+     std::unique_ptr<rs2::pipeline> pipe =
+         std::make_unique<rs2::pipeline>(rs_ctx);
+     bool pipe_started = false;
++    std::string active_serial;
+ 
+     std::unique_ptr<ORB_SLAM3::System> slam;
+ 
+@@ -349,7 +350,69 @@
+             }
+ 
+             pipe_started = false;
++
++            /*
++             * D435i FW 5.17.3.10 can get stuck across stop/start.
++             * Request a hardware reset after stop so the next program
++             * launch starts from a clean USB/UVC device state.
++             */
++            try
++            {
++                rs2::device_list devices =
++                    rs_ctx.query_devices();
++
++                int reset_index = -1;
++                int index = 0;
++
++                for (auto&& dev : devices)
++                {
++                    if (!active_serial.empty() &&
++                        dev.supports(RS2_CAMERA_INFO_SERIAL_NUMBER) &&
++                        active_serial ==
++                            dev.get_info(RS2_CAMERA_INFO_SERIAL_NUMBER))
++                    {
++                        reset_index = index;
++                        break;
++                    }
++
++                    ++index;
++                }
++
++                if (reset_index < 0 && devices.size() > 0)
++                    reset_index = 0;
++
++                if (reset_index >= 0)
++                {
++                    rs2::device reset_device =
++                        devices[reset_index];
++
++                    std::cout
++                        << "[INFO] Resetting RealSense hardware "
++                        << "after stop...\n";
++
++                    reset_device.hardware_reset();
++
++                    std::this_thread::sleep_for(
++                        std::chrono::seconds(3));
++                }
++            }
++            catch (const std::exception& e)
++            {
++                std::cerr
++                    << "[WARN] Post-stop hardware reset failed: "
++                    << e.what()
++                    << "\n";
++            }
+         }
++
++        /*
++         * Destroy the pipeline while we are still inside cleanup.
++         * This avoids leaving its destructor until after the final
++         * "Cleanup finished" message and makes lifetime ordering
++         * explicit.
++         */
++        if (pipe)
++            pipe.reset();
+ 
+         if (slam)
+         {
+@@ -427,10 +490,10 @@
+         constexpr int FPS    = 30;
+ 
+         // wait_for_frames() must not block forever.
+-        constexpr unsigned int FRAME_TIMEOUT_MS = 1000;
++        constexpr unsigned int FRAME_TIMEOUT_MS = 3000;
+ 
+         // Allow several temporary frame failures before exiting.
+-        constexpr int MAX_CONSECUTIVE_FRAME_ERRORS = 5;
++        constexpr int MAX_CONSECUTIVE_FRAME_ERRORS = 3;
+ 
+         /*
+          * Depth: Z16
+@@ -666,10 +729,13 @@
+         if (device.supports(
+                 RS2_CAMERA_INFO_SERIAL_NUMBER))
+         {
++            active_serial =
++                device.get_info(
++                    RS2_CAMERA_INFO_SERIAL_NUMBER);
++
+             std::cout
+                 << "[INFO] Serial: "
+-                << device.get_info(
+-                       RS2_CAMERA_INFO_SERIAL_NUMBER)
++                << active_serial
+                 << "\n";
+         }
+ 
+@@ -723,8 +789,9 @@
+         // ----------------------------------------------------
+         // Depth -> Color alignment
+         // ----------------------------------------------------
+-        rs2::align align_to_color(
+-            RS2_STREAM_COLOR);
++        std::unique_ptr<rs2::align> align_to_color =
++            std::make_unique<rs2::align>(
++                RS2_STREAM_COLOR);
+ 
+         /*
+          * Wait several frames for auto exposure.
+@@ -784,9 +851,13 @@
+             << "[INFO] Press q / ESC or Ctrl+C to quit safely.\n\n";
+ 
+         // ----------------------------------------------------
+-        // Use first RealSense timestamp as zero
+-        // ----------------------------------------------------
+-        double first_timestamp = -1.0;
++        // Monotonic SLAM timestamp
++        // ----------------------------------------------------
++        // A RealSense hardware reset restarts the camera clock.
++        // ORB-SLAM3 timestamps must never move backwards, so use
++        // the host monotonic clock for TrackRGBD().
++        const auto slam_time_origin =
++            std::chrono::steady_clock::now();
+ 
+         size_t frame_count = 0;
+         int consecutive_frame_errors = 0;
+@@ -826,11 +897,234 @@
+                     MAX_CONSECUTIVE_FRAME_ERRORS)
+                 {
+                     std::cerr
+-                        << "[ERROR] Too many consecutive "
+-                        << "RealSense frame errors. "
+-                        << "Exiting for automatic cleanup.\n";
+-
+-                    throw;
++                        << "[WARN] RealSense stream appears stalled. "
++                        << "Attempting in-process recovery...\n";
++
++                    // --------------------------------------------
++                    // Stop the stalled stream
++                    // --------------------------------------------
++                    if (pipe_started)
++                    {
++                        try
++                        {
++                            pipe->stop();
++                        }
++                        catch (const std::exception& stop_error)
++                        {
++                            std::cerr
++                                << "[WARN] stop() during recovery: "
++                                << stop_error.what()
++                                << "\n";
++                        }
++
++                        pipe_started = false;
++                    }
++
++                    // --------------------------------------------
++                    // Hardware reset the same camera
++                    // --------------------------------------------
++                    try
++                    {
++                        rs2::device_list devices =
++                            rs_ctx.query_devices();
++
++                        int reset_index = -1;
++                        int index = 0;
++
++                        for (auto&& dev : devices)
++                        {
++                            if (!active_serial.empty() &&
++                                dev.supports(
++                                    RS2_CAMERA_INFO_SERIAL_NUMBER) &&
++                                active_serial ==
++                                    dev.get_info(
++                                        RS2_CAMERA_INFO_SERIAL_NUMBER))
++                            {
++                                reset_index = index;
++                                break;
++                            }
++
++                            ++index;
++                        }
++
++                        if (reset_index < 0 && devices.size() > 0)
++                            reset_index = 0;
++
++                        if (reset_index >= 0)
++                        {
++                            rs2::device reset_device =
++                                devices[reset_index];
++
++                            std::cout
++                                << "[INFO] Hardware-resetting "
++                                << "RealSense after stream stall...\n";
++
++                            reset_device.hardware_reset();
++                        }
++                        else
++                        {
++                            std::cerr
++                                << "[WARN] Camera disappeared before "
++                                << "hardware_reset().\n";
++                        }
++                    }
++                    catch (const std::exception& reset_error)
++                    {
++                        std::cerr
++                            << "[WARN] hardware_reset() during "
++                            << "recovery failed: "
++                            << reset_error.what()
++                            << "\n";
++                    }
++
++                    // Let the old USB interfaces disappear.
++                    std::this_thread::sleep_for(
++                        std::chrono::seconds(3));
++
++                    // --------------------------------------------
++                    // Wait for USB re-enumeration
++                    // --------------------------------------------
++                    bool reconnected = false;
++
++                    for (int sec = 0;
++                         sec < 12 && !exit_requested();
++                         ++sec)
++                    {
++                        try
++                        {
++                            rs2::device_list devices =
++                                rs_ctx.query_devices();
++
++                            for (auto&& dev : devices)
++                            {
++                                if (active_serial.empty())
++                                {
++                                    reconnected = true;
++                                    break;
++                                }
++
++                                if (dev.supports(
++                                        RS2_CAMERA_INFO_SERIAL_NUMBER) &&
++                                    active_serial ==
++                                        dev.get_info(
++                                            RS2_CAMERA_INFO_SERIAL_NUMBER))
++                                {
++                                    reconnected = true;
++                                    break;
++                                }
++                            }
++                        }
++                        catch (const rs2::error&)
++                        {
++                        }
++
++                        if (reconnected)
++                            break;
++
++                        std::this_thread::sleep_for(
++                            std::chrono::seconds(1));
++                    }
++
++                    if (exit_requested())
++                        break;
++
++                    if (!reconnected)
++                    {
++                        throw std::runtime_error(
++                            "RealSense did not reconnect after "
++                            "hardware reset");
++                    }
++
++                    std::cout
++                        << "[INFO] RealSense reconnected. "
++                        << "Restarting stream...\n";
++
++                    std::this_thread::sleep_for(
++                        std::chrono::milliseconds(800));
++
++                    // --------------------------------------------
++                    // Recreate pipeline and restart streams
++                    // --------------------------------------------
++                    pipe.reset();
++                    pipe =
++                        std::make_unique<rs2::pipeline>(
++                            rs_ctx);
++
++                    bool recovered = false;
++
++                    for (int retry = 1;
++                         retry <= 3 && !exit_requested();
++                         ++retry)
++                    {
++                        try
++                        {
++                            std::cout
++                                << "[INFO] Recovery start attempt "
++                                << retry
++                                << "/3...\n";
++
++                            profile =
++                                pipe->start(cfg);
++
++                            pipe_started = true;
++                            recovered = true;
++                            break;
++                        }
++                        catch (const rs2::error& start_error)
++                        {
++                            std::cerr
++                                << "[WARN] Recovery start failed: "
++                                << start_error.what()
++                                << "\n";
++
++                            std::this_thread::sleep_for(
++                                std::chrono::seconds(1));
++                        }
++                    }
++
++                    if (!recovered)
++                    {
++                        throw std::runtime_error(
++                            "RealSense stream recovery failed");
++                    }
++
++                    // Recreate the align processing block because
++                    // the underlying stream profiles were recreated.
++                    align_to_color =
++                        std::make_unique<rs2::align>(
++                            RS2_STREAM_COLOR);
++
++                    // Warm up the restarted camera.
++                    for (int i = 0;
++                         i < 15 && !exit_requested();
++                         ++i)
++                    {
++                        pipe->wait_for_frames(
++                            FRAME_TIMEOUT_MS);
++                    }
++
++                    /*
++                     * There was a multi-second image discontinuity.
++                     * Starting a fresh active map is safer than
++                     * feeding the old local map with a discontinuous
++                     * camera stream.
++                     */
++                    if (slam)
++                    {
++                        std::cout
++                            << "[INFO] Resetting ORB-SLAM3 active "
++                            << "map after camera recovery...\n";
++
++                        slam->ResetActiveMap();
++                    }
++
++                    consecutive_frame_errors = 0;
++
++                    std::cout
++                        << "[INFO] RealSense stream recovered. "
++                        << "Continuing SLAM.\n";
++
++                    continue;
+                 }
+ 
+                 continue;
+@@ -840,7 +1134,7 @@
+              * Align depth image to RGB image.
+              */
+             rs2::frameset aligned_frames =
+-                align_to_color.process(frames);
++                align_to_color->process(frames);
+ 
+             rs2::video_frame color_frame =
+                 aligned_frames.get_color_frame();
+@@ -890,17 +1184,12 @@
+                 depth.clone();
+ 
+             // ------------------------------------------------
+-            // Timestamp seconds
++            // Monotonic timestamp seconds
+             // ------------------------------------------------
+-            const double timestamp_ms =
+-                color_frame.get_timestamp();
+-
+-            if (first_timestamp < 0.0)
+-                first_timestamp = timestamp_ms;
+-
+             const double timestamp =
+-                (timestamp_ms - first_timestamp)
+-                / 1000.0;
++                std::chrono::duration<double>(
++                    std::chrono::steady_clock::now() -
++                    slam_time_origin).count();
+ 
+             // ------------------------------------------------
+             // ORB-SLAM3 RGB-D tracking
+

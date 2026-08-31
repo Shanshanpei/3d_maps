@@ -1,0 +1,287 @@
+[0.279s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build', '--cmake-args', '-DUSE_LIFECYCLE_NODE=ON']
+[0.279s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=8, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=['-DUSE_LIFECYCLE_NODE=ON'], cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, verb_parser=<colcon_defaults.argument_parser.defaults.DefaultArgumentsDecorator object at 0x7e1d79aeb190>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0x7e1d79aeab90>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0x7e1d79aeab90>>)
+[0.725s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.725s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.725s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.725s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.726s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.726s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.726s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/ssp/realsense-ros'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.727s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.755s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.755s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.755s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.755s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.755s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.755s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.756s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.756s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.756s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.756s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.756s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.756s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extensions ['ignore', 'ignore_ament_install']
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extension 'ignore'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extension 'ignore_ament_install'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extensions ['colcon_pkg']
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extension 'colcon_pkg'
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extensions ['colcon_meta']
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extension 'colcon_meta'
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extensions ['ros']
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera) by extension 'ros'
+[0.779s] DEBUG:colcon.colcon_core.package_identification:Package 'realsense2_camera' with type 'ros.ament_cmake' and name 'realsense2_camera'
+[0.779s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extensions ['ignore', 'ignore_ament_install']
+[0.779s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extension 'ignore'
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extension 'ignore_ament_install'
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extensions ['colcon_pkg']
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extension 'colcon_pkg'
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extensions ['colcon_meta']
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extension 'colcon_meta'
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extensions ['ros']
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_camera_msgs) by extension 'ros'
+[0.782s] DEBUG:colcon.colcon_core.package_identification:Package 'realsense2_camera_msgs' with type 'ros.ament_cmake' and name 'realsense2_camera_msgs'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extensions ['ignore', 'ignore_ament_install']
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extension 'ignore'
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extension 'ignore_ament_install'
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extensions ['colcon_pkg']
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extension 'colcon_pkg'
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extensions ['colcon_meta']
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extension 'colcon_meta'
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extensions ['ros']
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_description) by extension 'ros'
+[0.785s] DEBUG:colcon.colcon_core.package_identification:Package 'realsense2_description' with type 'ros.ament_cmake' and name 'realsense2_description'
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extensions ['ignore', 'ignore_ament_install']
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extension 'ignore'
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extension 'ignore_ament_install'
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extensions ['colcon_pkg']
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extension 'colcon_pkg'
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extensions ['colcon_meta']
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extension 'colcon_meta'
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extensions ['ros']
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) by extension 'ros'
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_rgbd_plugin) ignored
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extensions ['ignore', 'ignore_ament_install']
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extension 'ignore'
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extension 'ignore_ament_install'
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extensions ['colcon_pkg']
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extension 'colcon_pkg'
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extensions ['colcon_meta']
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extension 'colcon_meta'
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extensions ['ros']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) by extension 'ros'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(realsense2_ros_mqtt_bridge) ignored
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extensions ['ignore', 'ignore_ament_install']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'ignore'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'ignore_ament_install'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extensions ['colcon_pkg']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'colcon_pkg'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extensions ['colcon_meta']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'colcon_meta'
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extensions ['ros']
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'ros'
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extensions ['cmake', 'python']
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'cmake'
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'python'
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extensions ['python_setup_py']
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(res) by extension 'python_setup_py'
+[0.789s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ignore', 'ignore_ament_install']
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore'
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ignore_ament_install'
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_pkg']
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_pkg'
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['colcon_meta']
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'colcon_meta'
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['ros']
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'ros'
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['cmake', 'python']
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'cmake'
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python'
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extensions ['python_setup_py']
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(scripts) by extension 'python_setup_py'
+[0.791s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.791s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.791s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.791s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.791s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.858s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.858s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.865s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 273 installed packages in /opt/ros/humble
+[0.868s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'cmake_args' from command line to '['-DUSE_LIFECYCLE_NODE=ON']'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'cmake_target' from command line to 'None'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.953s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'cmake_clean_cache' from command line to 'False'
+[0.954s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'cmake_clean_first' from command line to 'False'
+[0.954s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'cmake_force_configure' from command line to 'False'
+[0.954s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'ament_cmake_args' from command line to 'None'
+[0.954s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'catkin_cmake_args' from command line to 'None'
+[0.954s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera_msgs' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.954s] DEBUG:colcon.colcon_core.verb:Building package 'realsense2_camera_msgs' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ssp/realsense-ros/build/realsense2_camera_msgs', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DUSE_LIFECYCLE_NODE=ON'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ssp/realsense-ros/install/realsense2_camera_msgs', 'merge_install': False, 'path': '/home/ssp/realsense-ros/realsense2_camera_msgs', 'symlink_install': False, 'test_result_base': None}
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_args' from command line to '['-DUSE_LIFECYCLE_NODE=ON']'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_target' from command line to 'None'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_clean_cache' from command line to 'False'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_clean_first' from command line to 'False'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_force_configure' from command line to 'False'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'ament_cmake_args' from command line to 'None'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'catkin_cmake_args' from command line to 'None'
+[0.955s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.955s] DEBUG:colcon.colcon_core.verb:Building package 'realsense2_camera' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ssp/realsense-ros/build/realsense2_camera', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DUSE_LIFECYCLE_NODE=ON'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ssp/realsense-ros/install/realsense2_camera', 'merge_install': False, 'path': '/home/ssp/realsense-ros/realsense2_camera', 'symlink_install': False, 'test_result_base': None}
+[0.956s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_args' from command line to '['-DUSE_LIFECYCLE_NODE=ON']'
+[0.956s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_target' from command line to 'None'
+[0.956s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.956s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.957s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.957s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.957s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.957s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.957s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.957s] DEBUG:colcon.colcon_core.verb:Building package 'realsense2_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/ssp/realsense-ros/build/realsense2_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': ['-DUSE_LIFECYCLE_NODE=ON'], 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/ssp/realsense-ros/install/realsense2_description', 'merge_install': False, 'path': '/home/ssp/realsense-ros/realsense2_description', 'symlink_install': False, 'test_result_base': None}
+[0.957s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.963s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.963s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/ssp/realsense-ros/realsense2_camera_msgs' with build type 'ament_cmake'
+[0.964s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/ssp/realsense-ros/realsense2_camera_msgs'
+[1.002s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[1.002s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.002s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.017s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ssp/realsense-ros/build/realsense2_camera_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/ssp/realsense-ros/realsense2_camera_msgs -DUSE_LIFECYCLE_NODE=ON -DCMAKE_INSTALL_PREFIX=/home/ssp/realsense-ros/install/realsense2_camera_msgs
+[6.048s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ssp/realsense-ros/build/realsense2_camera_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/ssp/realsense-ros/realsense2_camera_msgs -DUSE_LIFECYCLE_NODE=ON -DCMAKE_INSTALL_PREFIX=/home/ssp/realsense-ros/install/realsense2_camera_msgs
+[6.052s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ssp/realsense-ros/build/realsense2_camera_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/ssp/realsense-ros/build/realsense2_camera_msgs -- -j8 -l8
+[78.117s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ssp/realsense-ros/build/realsense2_camera_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/ssp/realsense-ros/build/realsense2_camera_msgs -- -j8 -l8
+[78.135s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ssp/realsense-ros/build/realsense2_camera_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/ssp/realsense-ros/build/realsense2_camera_msgs
+[78.486s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(realsense2_camera_msgs)
+[78.487s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ssp/realsense-ros/build/realsense2_camera_msgs' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/ssp/realsense-ros/build/realsense2_camera_msgs
+[78.501s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs' for CMake module files
+[78.503s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs' for CMake config files
+[78.505s] Level 1:colcon.colcon_core.shell:create_environment_hook('realsense2_camera_msgs', 'cmake_prefix_path')
+[78.505s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/cmake_prefix_path.ps1'
+[78.507s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/cmake_prefix_path.dsv'
+[78.509s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/cmake_prefix_path.sh'
+[78.511s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib'
+[78.511s] Level 1:colcon.colcon_core.shell:create_environment_hook('realsense2_camera_msgs', 'ld_library_path_lib')
+[78.512s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/ld_library_path_lib.ps1'
+[78.512s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/ld_library_path_lib.dsv'
+[78.514s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/ld_library_path_lib.sh'
+[78.515s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/bin'
+[78.515s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib/pkgconfig/realsense2_camera_msgs.pc'
+[78.516s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib/python3.10/site-packages'
+[78.517s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/bin'
+[78.518s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.ps1'
+[78.521s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.dsv'
+[78.523s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.sh'
+[78.525s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.bash'
+[78.527s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.zsh'
+[78.541s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/colcon-core/packages/realsense2_camera_msgs)
+[78.543s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(realsense2_camera_msgs)
+[78.544s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs' for CMake module files
+[78.546s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs' for CMake config files
+[78.550s] Level 1:colcon.colcon_core.shell:create_environment_hook('realsense2_camera_msgs', 'cmake_prefix_path')
+[78.551s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/cmake_prefix_path.ps1'
+[78.553s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/cmake_prefix_path.dsv'
+[78.554s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/cmake_prefix_path.sh'
+[78.556s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib'
+[78.556s] Level 1:colcon.colcon_core.shell:create_environment_hook('realsense2_camera_msgs', 'ld_library_path_lib')
+[78.556s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/ld_library_path_lib.ps1'
+[78.557s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/ld_library_path_lib.dsv'
+[78.558s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/hook/ld_library_path_lib.sh'
+[78.559s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/bin'
+[78.559s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib/pkgconfig/realsense2_camera_msgs.pc'
+[78.560s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib/python3.10/site-packages'
+[78.561s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera_msgs/bin'
+[78.563s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.ps1'
+[78.564s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.dsv'
+[78.565s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.sh'
+[78.570s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.bash'
+[78.571s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/realsense2_camera_msgs/package.zsh'
+[78.572s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ssp/realsense-ros/install/realsense2_camera_msgs/share/colcon-core/packages/realsense2_camera_msgs)
+[78.573s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/ssp/realsense-ros/realsense2_camera' with build type 'ament_cmake'
+[78.573s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/ssp/realsense-ros/realsense2_camera'
+[78.574s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[78.574s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[78.581s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/ssp/realsense-ros/realsense2_description' with build type 'ament_cmake'
+[78.582s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/ssp/realsense-ros/realsense2_description'
+[78.582s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[78.582s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[78.599s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ssp/realsense-ros/build/realsense2_camera': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/ssp/realsense-ros/realsense2_camera -DUSE_LIFECYCLE_NODE=ON -DCMAKE_INSTALL_PREFIX=/home/ssp/realsense-ros/install/realsense2_camera
+[78.607s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ssp/realsense-ros/build/realsense2_description': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/ssp/realsense-ros/realsense2_description -DUSE_LIFECYCLE_NODE=ON -DCMAKE_INSTALL_PREFIX=/home/ssp/realsense-ros/install/realsense2_description
+[80.008s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ssp/realsense-ros/build/realsense2_description' returned '0': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/ssp/realsense-ros/realsense2_description -DUSE_LIFECYCLE_NODE=ON -DCMAKE_INSTALL_PREFIX=/home/ssp/realsense-ros/install/realsense2_description
+[80.009s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ssp/realsense-ros/build/realsense2_description': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/ssp/realsense-ros/build/realsense2_description -- -j8 -l8
+[80.234s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ssp/realsense-ros/build/realsense2_description' returned '0': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/ssp/realsense-ros/build/realsense2_description -- -j8 -l8
+[80.240s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/ssp/realsense-ros/build/realsense2_description': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/ssp/realsense-ros/build/realsense2_description
+[80.493s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(realsense2_description)
+[80.494s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description' for CMake module files
+[80.496s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description' for CMake config files
+[80.495s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ssp/realsense-ros/build/realsense2_description' returned '0': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/ssp/realsense-ros/build/realsense2_description
+[80.497s] Level 1:colcon.colcon_core.shell:create_environment_hook('realsense2_description', 'cmake_prefix_path')
+[80.498s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/hook/cmake_prefix_path.ps1'
+[80.499s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/hook/cmake_prefix_path.dsv'
+[80.500s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/hook/cmake_prefix_path.sh'
+[80.501s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/bin'
+[80.502s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/lib/pkgconfig/realsense2_description.pc'
+[80.502s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/lib/python3.10/site-packages'
+[80.503s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/bin'
+[80.504s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.ps1'
+[80.506s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.dsv'
+[80.507s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.sh'
+[80.508s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.bash'
+[80.510s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.zsh'
+[80.510s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ssp/realsense-ros/install/realsense2_description/share/colcon-core/packages/realsense2_description)
+[80.512s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(realsense2_description)
+[80.513s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description' for CMake module files
+[80.514s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description' for CMake config files
+[80.515s] Level 1:colcon.colcon_core.shell:create_environment_hook('realsense2_description', 'cmake_prefix_path')
+[80.515s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/hook/cmake_prefix_path.ps1'
+[80.517s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/hook/cmake_prefix_path.dsv'
+[80.518s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/hook/cmake_prefix_path.sh'
+[80.520s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/bin'
+[80.520s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/lib/pkgconfig/realsense2_description.pc'
+[80.520s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/lib/python3.10/site-packages'
+[80.521s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_description/bin'
+[80.522s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.ps1'
+[80.524s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.dsv'
+[80.526s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.sh'
+[80.527s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.bash'
+[80.528s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_description/share/realsense2_description/package.zsh'
+[80.529s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ssp/realsense-ros/install/realsense2_description/share/colcon-core/packages/realsense2_description)
+[81.754s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/ssp/realsense-ros/build/realsense2_camera' returned '1': AMENT_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs:/opt/ros/humble LD_LIBRARY_PATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/ssp/realsense-ros/install/realsense2_camera_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/ssp/realsense-ros/realsense2_camera -DUSE_LIFECYCLE_NODE=ON -DCMAKE_INSTALL_PREFIX=/home/ssp/realsense-ros/install/realsense2_camera
+[81.919s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(realsense2_camera)
+[81.920s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera' for CMake module files
+[81.920s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera' for CMake config files
+[81.920s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera/bin'
+[81.920s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera/lib/pkgconfig/realsense2_camera.pc'
+[81.921s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera/lib/python3.10/site-packages'
+[81.921s] Level 1:colcon.colcon_core.environment:checking '/home/ssp/realsense-ros/install/realsense2_camera/bin'
+[81.921s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera/share/realsense2_camera/package.ps1'
+[81.922s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/ssp/realsense-ros/install/realsense2_camera/share/realsense2_camera/package.dsv'
+[81.926s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera/share/realsense2_camera/package.sh'
+[81.927s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera/share/realsense2_camera/package.bash'
+[81.927s] INFO:colcon.colcon_core.shell:Creating package script '/home/ssp/realsense-ros/install/realsense2_camera/share/realsense2_camera/package.zsh'
+[81.928s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/ssp/realsense-ros/install/realsense2_camera/share/colcon-core/packages/realsense2_camera)
+[81.939s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[81.939s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[81.939s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '1'
+[81.939s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[81.961s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[81.962s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[81.962s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[82.008s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[82.009s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ssp/realsense-ros/install/local_setup.ps1'
+[82.011s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/ssp/realsense-ros/install/_local_setup_util_ps1.py'
+[82.015s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ssp/realsense-ros/install/setup.ps1'
+[82.018s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ssp/realsense-ros/install/local_setup.sh'
+[82.020s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/ssp/realsense-ros/install/_local_setup_util_sh.py'
+[82.021s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ssp/realsense-ros/install/setup.sh'
+[82.026s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ssp/realsense-ros/install/local_setup.bash'
+[82.028s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ssp/realsense-ros/install/setup.bash'
+[82.030s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/ssp/realsense-ros/install/local_setup.zsh'
+[82.031s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/ssp/realsense-ros/install/setup.zsh'

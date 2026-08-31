@@ -1,0 +1,11 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/erfc_no_scalar_overload_ko.dir/erfc_no_scalar_overload.cpp.o"
+  "CMakeFiles/erfc_no_scalar_overload_ko.dir/erfc_no_scalar_overload.cpp.o.d"
+  "erfc_no_scalar_overload_ko"
+  "erfc_no_scalar_overload_ko.pdb"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/erfc_no_scalar_overload_ko.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()
